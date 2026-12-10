@@ -4,9 +4,13 @@ import sys
 
 args =len(sys.argv)
 if args < 2:
-    print("Please add the file you would like to analyze in the command line.")
+    print("Usage: python main.py <capture-file>", file=sys.stderr)
+    print("Please add the file you would like to analyze in the command line.", file=sys.stderr)
+    sys.exit(1)
 elif args > 2:
-    print("Too many arguments. Please only add one file.")
+    print("Usage: python main.py <capture-file>", file=sys.stderr)
+    print("Too many arguments. Please only add one file.", file=sys.stderr)
+    sys.exit(1)
 else:
     gpt = OpenAI()
     file = fileprocessor(sys.argv[1])
